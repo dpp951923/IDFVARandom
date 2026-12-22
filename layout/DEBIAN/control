@@ -1,0 +1,9 @@
+Package: com.example.idfvrandom
+Name: IDFVRandom
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Random identifierForVendor and advertisingIdentifier override tweak
+Maintainer: DP
+Author: DP
+Section: Tweaks
+Depends: firmware (>= 15.0)
