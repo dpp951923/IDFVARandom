@@ -1,5 +1,5 @@
-Package: com.example.idfvrandom
-Name: IDFVRandom
+Package: com.example.idfvarandom
+Name: IDFVARandom
 Version: 1.0.0
 Architecture: iphoneos-arm64
 Description: Random identifierForVendor and advertisingIdentifier override tweak
