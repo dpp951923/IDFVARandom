@@ -1,0 +1,28 @@
+name: Build IDFVRandom Rootless Debian Package
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: brew install make xz ldid
+      - name: Install Theos and SDKs
+        run: |
+          export THEOS="$HOME/theos"
+          git clone --recursive https://github.com/theos/theos.git "$THEOS"
+          rm -rf "$THEOS/sdks"
+          git clone --depth 1 https://github.com/theos/sdks.git "$THEOS/sdks"
+      - name: Build
+        env:
+          THEOS: /Users/runner/theos
+        run: make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+      - name: Upload deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: IDFVRandom-rootless
+          path: packages/*.deb
+          if-no-files-found: error
